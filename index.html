@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda Veterinaria del Tutor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Agenda Veterinaria del Tutor</h1>
+      <p>
+        Registra toda la vida saludable de tu mascota: controles, vacunas,
+        desparasitaciones y recuerdos del diario de vida.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="card" aria-labelledby="perfil-title">
+        <h2 id="perfil-title">Perfil de la mascota</h2>
+        <form id="pet-form" class="form-grid">
+          <label>
+            Nombre de la mascota
+            <input type="text" id="petName" placeholder="Ej: Luna" required />
+          </label>
+
+          <label>
+            Foto de la mascota
+            <input type="file" id="petPhoto" accept="image/*" />
+          </label>
+
+          <label>
+            Fecha de nacimiento
+            <input type="date" id="petBirthDate" required />
+          </label>
+
+          <label>
+            Edad (se calcula automáticamente)
+            <input type="text" id="petAge" readonly />
+          </label>
+
+          <label class="full-width">
+            Información general (raza, peso, alergias, alimento, etc.)
+            <textarea
+              id="petNotes"
+              rows="3"
+              placeholder="Agrega todo lo importante para una vida sana"
+            ></textarea>
+          </label>
+
+          <button type="submit">Guardar perfil</button>
+        </form>
+
+        <article id="pet-summary" class="summary hidden" aria-live="polite"></article>
+      </section>
+
+      <section class="card" aria-labelledby="salud-title">
+        <h2 id="salud-title">Controles de salud</h2>
+        <form id="health-form" class="form-grid">
+          <label>
+            Tipo de registro
+            <select id="healthType" required>
+              <option value="">Selecciona</option>
+              <option value="Control médico">Control médico</option>
+              <option value="Vacuna">Vacuna</option>
+              <option value="Desparasitación">Desparasitación</option>
+              <option value="Bienestar">Bienestar / hábitos</option>
+            </select>
+          </label>
+
+          <label>
+            Fecha
+            <input type="date" id="healthDate" required />
+          </label>
+
+          <label>
+            Profesional / clínica
+            <input type="text" id="healthPlace" placeholder="Veterinaria San Martín" />
+          </label>
+
+          <label>
+            Próximo recordatorio
+            <input type="date" id="healthReminder" />
+          </label>
+
+          <label class="full-width">
+            Detalles
+            <textarea
+              id="healthDetails"
+              rows="3"
+              placeholder="Diagnóstico, dosis, observaciones, recomendaciones"
+              required
+            ></textarea>
+          </label>
+
+          <button type="submit">Agregar registro</button>
+        </form>
+
+        <ul id="health-list" class="stack-list"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="diario-title">
+        <h2 id="diario-title">Diario de vida</h2>
+        <form id="journal-form" class="form-grid">
+          <label>
+            Fecha de la anécdota
+            <input type="date" id="journalDate" required />
+          </label>
+
+          <label>
+            Título
+            <input type="text" id="journalTitle" placeholder="Primer paseo en la playa" required />
+          </label>
+
+          <label>
+            Foto del momento
+            <input type="file" id="journalPhoto" accept="image/*" />
+          </label>
+
+          <label>
+            Estado de ánimo
+            <select id="journalMood" required>
+              <option value="">Selecciona</option>
+              <option>Feliz</option>
+              <option>Activo</option>
+              <option>Tranquilo</option>
+              <option>Curioso</option>
+              <option>En recuperación</option>
+            </select>
+          </label>
+
+          <label class="full-width">
+            Anécdota
+            <textarea
+              id="journalStory"
+              rows="4"
+              placeholder="Cuéntanos qué pasó hoy..."
+              required
+            ></textarea>
+          </label>
+
+          <button type="submit">Guardar en el diario</button>
+        </form>
+
+        <div id="journal-list" class="journal-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Hecho para tutores que quieren acompañar una vida larga y sana 🐾</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
